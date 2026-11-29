@@ -1,7 +1,7 @@
 #!/usr/bin/env nix-shell
 #!nix-shell -i bash -p bash deno whois
-#!nix-shell -I nixpkgs=https://github.com/NixOS/nixpkgs/archive/fa1373130d5a21c040a47c5dbe1913d59ed91808.tar.gz
-#@nixpkgs: nixos-26.05
+#!nix-shell -I nixpkgs=https://github.com/NixOS/nixpkgs/archive/8ce6465c7afa9179ae4f6d785e1f06dc1a5a6862.tar.gz
+#@nixpkgs: nixos-26.11
 
 set -euo pipefail
 
