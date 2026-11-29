@@ -16,10 +16,10 @@ in
     "super+Return".action = spawn apps.terminal;
     "super+E".action = spawn apps.fileManager;
 
-    # "super+F".action = maximize-window-to-edges;
-    # "super+Shift+F".action = expand-column-to-available-width;
-    "super+F".action = expand-column-to-available-width;
-    "super+Shift+F".action = maximize-window-to-edges;
+    "super+F".action = maximize-window-to-edges;
+    "super+Shift+F".action = expand-column-to-available-width;
+    # "super+F".action = expand-column-to-available-width;
+    # "super+Shift+F".action = maximize-window-to-edges;
     "super+Ctrl+F".action = fullscreen-window;
 
     "super+t".action = toggle-window-floating;
