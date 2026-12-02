@@ -5,17 +5,25 @@ enabled = true
 order = [ "widgets" ]
 
     [bar.widgets]
+    background_opacity = 0.65
     capsule = true
     capsule_opacity = 0.0
     capsule_padding = 6.0
     center = []
+    concave_edge_corners = false
     end = [ "group:g2", "group:g4", "group:g1", "group:g3" ]
+    margin_ends = 0
+    padding = 16
+    radius = 0
     start = [ "launcher", "workspaces", "active_window" ]
     widget_spacing = 8
 
+        [bar.widgets.monitor.DP-1]
+        enabled = false
+
         [[bar.widgets.capsule_group]]
         enabled = true
-        fill = "surface_variant"
+        fill = "surface_container"
         id = "g1"
         members = [ "volume", "bluetooth", "network", "battery", "privacy" ]
         opacity = 0.0
@@ -23,7 +31,7 @@ order = [ "widgets" ]
 
         [[bar.widgets.capsule_group]]
         enabled = true
-        fill = "surface_variant"
+        fill = "surface_container"
         id = "g2"
         members = [ "tray" ]
         opacity = 0.0
@@ -31,7 +39,7 @@ order = [ "widgets" ]
 
         [[bar.widgets.capsule_group]]
         enabled = true
-        fill = "surface_variant"
+        fill = "surface_container"
         id = "g3"
         members = [ "clock", "notifications" ]
         opacity = 0.0
@@ -39,7 +47,7 @@ order = [ "widgets" ]
 
         [[bar.widgets.capsule_group]]
         enabled = true
-        fill = "surface_variant"
+        fill = "surface_container"
         id = "g4"
         members = [ "cpu", "ram" ]
         opacity = 0.0
@@ -77,6 +85,7 @@ width = 910
     type = "nightlight"
 
 [desktop_widgets]
+enabled = false
 schema_version = 2
 widget_order = []
 
@@ -93,6 +102,7 @@ background_opacity = 0.75
 enabled = true
 reserve_space = false
 show_dots = true
+show_instance_count = false
 
 [idle]
 behavior_order = [ "screen-off", "lock", "lock-and-suspend" ]
@@ -115,14 +125,20 @@ behavior_order = [ "screen-off", "lock", "lock-and-suspend" ]
 [location]
 auto_locate = true
 
+[lockscreen]
+transition = [ "zoom" ]
+transition_duration = 500
+
 [lockscreen_widgets]
 enabled = true
 schema_version = 2
 widget_order = [
+    "lockscreen-login-box@DP-1",
+    "lockscreen-login-box@winit",
+    "lockscreen-login-box@DP-3",
     "lockscreen-login-box@eDP-1",
-    "lockscreen-widget-0000000000000001",
-    "lockscreen-widget-0000000000000002",
-    "lockscreen-widget-0000000000000003"
+    "lockscreen-widget-0000000000000003",
+    "lockscreen-widget-0000000000000004"
 ]
 
     [lockscreen_widgets.grid]
@@ -130,19 +146,19 @@ widget_order = [
     major_interval = 4
     visible = true
 
-    [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
+    [lockscreen_widgets.widget."lockscreen-login-box@DP-1"]
     box_height = 196.0
-    box_width = 720.0
-    cx = 1024.0
-    cy = 1074.0
-    output = "eDP-1"
-    placement_height = 1280.0
-    placement_width = 2048.0
+    box_width = 810.0
+    cx = 960.0
+    cy = 898.0
+    output = "DP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
     rotation = 0.0
     type = "login_box"
 
-        [lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
-        background_color = "surface_variant"
+        [lockscreen_widgets.widget."lockscreen-login-box@DP-1".settings]
+        background_color = "surface_container"
         background_opacity = 0.88
         background_radius = 12.0
         center_password_text = false
@@ -153,6 +169,95 @@ widget_order = [
         show_keyboard_layout = true
         show_login_button = true
         show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@DP-3"]
+    box_height = 196.0
+    box_width = 720.0
+    cx = 960.0
+    cy = 898.00006103515625
+    output = "DP-3"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@DP-3".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
+    box_height = 196.0
+    box_width = 720.0
+    cx = 1024.0
+    cy = 1070.0
+    output = "eDP-1"
+    placement_height = 1280.0
+    placement_width = 2048.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@winit"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 800.0
+    cy = 1336.0
+    output = "winit"
+    placement_height = 1518.0
+    placement_width = 1600.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@winit".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
         show_session_buttons = true
         show_unlock_hint = true
         show_weather = true
@@ -209,13 +314,51 @@ widget_order = [
         opacity = 1.0
         shadow = false
 
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000004]
+    box_height = 0.0
+    box_width = 0.0
+    cx = 1024.0
+    cy = 339.0
+    output = "eDP-1"
+    placement_height = 1280.0
+    placement_width = 2048.0
+    rotation = 0.0
+    type = "nirusaki/clearclock:desktop"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000004.settings]
+        adaptiveColors = true
+        adaptiveGradients = true
+        background = false
+        background_opacity = 0.44
+        clockBoldText = true
+        clockFontFamily = "Gen Jyuu GothicLP"
+        clockFontSize = 180
+        clockSeparator = ":"
+        clockShowSeconds = false
+        dateBoldText = true
+        dateCustomDateFormat = "%Y/%m/%d (%A)"
+        dateFontFamily = "Gen Jyuu GothicLP"
+        dateGap = -10
+        dateLetterSpacing = 2
+        dayBoldText = false
+        dayFontSize = 90
+        fontGlassStrength = 0.70000000000000007
+        frostedFont = true
+        frostedGlass = false
+        glassStrength = 0.5
+        showDateDisplay = true
+        showDayDisplay = false
+
 [notification]
 background_opacity = 0.85
 border = false
+filter_order = [ "filter" ]
+follow_focused_output = true
 
 [osd]
 background_opacity = 0.85
 border = false
+follow_focused_output = true
 
     [osd.kinds]
     keyboard_layout = false
@@ -224,7 +367,14 @@ border = false
 hyprpicker-lowercase = true
 
 [plugins]
-enabled = [ "noctalia/screen_recorder", "noctalia/notes", "noctalia/translator", "noctalia/wallhaven", "oldirtty/color_picker" ]
+enabled = [
+    "noctalia/screen_recorder",
+    "noctalia/notes",
+    "noctalia/translator",
+    "noctalia/wallhaven",
+    "oldirtty/color_picker",
+    "nirusaki/clearclock"
+]
 
 [shell]
 app_icon_color = "primary"
@@ -234,6 +384,7 @@ card_borders = false
 corner_radius_scale = 1.25
 date_format = "%x %A"
 input_borders = false
+lang = "en"
 popup_borders = false
 screen_time_enabled = true
 telemetry_enabled = false
@@ -261,9 +412,9 @@ telemetry_enabled = false
 [templates]
 
 [theme]
-builtin = "Noctalia"
-community_palette = "One Dark Two"
-mode = "dark"
+builtin = "Nord"
+community_palette = "Peche"
+mode = "auto"
 source = "wallpaper"
 wallpaper_scheme = "muted"
 
@@ -285,6 +436,7 @@ max_length = 400
 [widget.clock]
 font_weight = 700
 format = "{:%H:%M}"
+scale = 1.1
 tooltip_format = "%x %A %H:%M:%S"
 
 [widget.control-center]
@@ -298,7 +450,7 @@ show_value = false
 
 [widget.launcher]
 custom_image = "~/.local/share/nixos-config/noctalia-assets/nix-snowflake-white.svg"
-custom_image_colorize = false
+custom_image_colorize = true
 
 [widget.media]
 hide_artist = true
