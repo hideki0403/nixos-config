@@ -18,8 +18,8 @@ lib.mkIf (config.programs.niri.finalConfig != null) {
       validated-config-for pkgs package ''
         ${finalConfig}
 
-        include optional=true "noctalia.kdl"
-        // include optional=true "dms/colors.kdl"
+        // include optional=true "noctalia.kdl"
+        include optional=true "dms/colors.kdl"
         include optional=true "local.kdl"
       ''
     );

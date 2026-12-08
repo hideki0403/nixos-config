@@ -8,8 +8,8 @@ in
     ./packages.nix
     ./mime-apps.nix
     ./niri
-    ./noctalia
-    # ./dank-material-shell
+    # ./noctalia
+    ./dux-shell
     ./gtk
     ./ghostty
     ./wezterm

@@ -12,7 +12,8 @@ in
     };
 
     gtk3.extraCss = ''
-      @import url("noctalia.css");
+      /* @import url("noctalia.css"); */
+      @import url("dank-colors.css");
 
       window.background,
       dialog.background {
@@ -46,7 +47,8 @@ in
     '';
 
     gtk4.extraCss = ''
-      @import url("noctalia.css");
+      /* @import url("noctalia.css"); */
+      @import url("dank-colors.css");
 
       :root {
         --window-bg-color: alpha(@window_bg_color, ${opacity});

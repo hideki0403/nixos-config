@@ -3,7 +3,8 @@
     enable = true;
     niri = {
       enableKeybinds = false;
-      enableSpawn = false;
+      enableSpawn = true;
+      includes.enable = false;
     };
   };
 }

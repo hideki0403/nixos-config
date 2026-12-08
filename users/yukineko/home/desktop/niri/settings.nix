@@ -64,7 +64,7 @@
         DISPLAY = ":0";
       };
 
-      debug.honor-xdg-activation-with-invalid-serial = [ ]; # Enable for noctalia
+      debug.honor-xdg-activation-with-invalid-serial = [ ]; # Enable for noctalia and DMS
     };
   };
 }
