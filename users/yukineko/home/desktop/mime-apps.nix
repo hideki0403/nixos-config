@@ -1,25 +1,76 @@
-{ ... }: {
+{ lib, ... }:
+let
+  assoc = app: types: lib.genAttrs types (_: [ app ]);
+
+  applications =
+    # Images
+    assoc "org.gnome.Loupe.desktop" [
+      "image/jpeg"
+      "image/png"
+      "image/gif"
+      "image/webp"
+      "image/svg+xml"
+    ]
+    # Browser
+    // assoc "google-chrome.desktop" [
+      "text/html"
+      "x-scheme-handler/http"
+      "x-scheme-handler/https"
+      "x-scheme-handler/about"
+      "x-scheme-handler/unknown"
+      "application/pdf"
+      "application/vnd.comicbook+zip"
+      "application/vnd.comicbook-rar"
+      "application/x-bzpdf"
+      "application/x-ext-pdf"
+      "application/x-gzpdf"
+    ]
+    # Mail
+    // assoc "thunderbird.desktop" [
+      "x-scheme-handler/mailto"
+      "x-scheme-handler/mid"
+      "message/rfc822"
+    ]
+    # Text
+    // assoc "dev.zed.Zed.desktop" [
+      "application/json"
+      "application/x-zerosize"
+      "text/markdown"
+      "text/plain"
+      "text/x-c++src"
+      "text/x-csrc"
+      "text/x-python"
+      "text/x-shellscript"
+    ]
+    # Media
+    // assoc "vlc.desktop" [
+      "audio/aac"
+      "audio/mpeg"
+      "audio/ogg"
+      "audio/wav"
+      "audio/webm"
+      "audio/x-flac"
+      "video/avi"
+      "video/mp4"
+      "video/mpeg"
+      "video/quicktime"
+      "video/webm"
+      "video/x-matroska"
+      "video/x-msvideo"
+    ]
+    # Files
+    // assoc "org.gnome.Nautilus.desktop" [
+      "inode/directory"
+      "x-scheme-handler/file"
+      "x-scheme-handler/sftp"
+    ];
+in
+{
+  xdg.configFile."mimeapps.list".force = true;
+
   xdg.mimeApps = {
     enable = true;
-    defaultApplications = {
-      # Images
-      "image/jpeg" = [ "org.gnome.Loupe.desktop" ];
-      "image/png" = [ "org.gnome.Loupe.desktop" ];
-      "image/gif" = [ "org.gnome.Loupe.desktop" ];
-      "image/webp" = [ "org.gnome.Loupe.desktop" ];
-      "image/svg+xml" = [ "org.gnome.Loupe.desktop" ];
-
-      # Browser
-      "text/html" = [ "google-chrome.desktop" ];
-      "x-scheme-handler/http" = [ "google-chrome.desktop" ];
-      "x-scheme-handler/https" = [ "google-chrome.desktop" ];
-      "x-scheme-handler/about" = [ "google-chrome.desktop" ];
-      "x-scheme-handler/unknown" = [ "google-chrome.desktop" ];
-
-      # Mail
-      "x-scheme-handler/mailto" = [ "thunderbird.desktop" ];
-      "x-scheme-handler/mid" = [ "thunderbird.desktop" ];
-      "message/rfc822" = [ "thunderbird.desktop" ];
-    };
+    associations.added = applications;
+    defaultApplications = applications;
   };
 }
