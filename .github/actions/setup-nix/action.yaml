@@ -38,6 +38,10 @@ runs:
       shell: bash
       run: echo "version=$(nix --version | tr -cs '[:alnum:].\n' '-')" >> "$GITHUB_OUTPUT"
 
+    - name: Create cache directory
+      shell: bash
+      run: mkdir -p ~/.cache
+
     - name: Restore Nix store cache
       if: inputs.cache == 'restore'
       uses: nix-community/cache-nix-action/restore@v7
