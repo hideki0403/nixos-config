@@ -13,10 +13,9 @@ runs:
   using: composite
   steps:
     - name: Install Nix
-      uses: DeterminateSystems/nix-installer-action@v23
+      uses: cachix/install-nix-action@v32
       with:
-        summarize: false
-        extra-conf: |
+        extra_nix_config: |
           tarball-ttl = 31536000
 
     - name: Configure binary caches
