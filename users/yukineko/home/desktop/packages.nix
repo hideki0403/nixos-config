@@ -4,7 +4,7 @@
     vscode.fhs
     zed-editor-fhs
     google-chrome
-    vesktop
+    (callPackage ../../../../pkgs/discord-phoenix { }) # FIXME: nixpkgに取り込まれたら消す
     claude-code
     gimp
     # pgadmin4-desktopmode
