@@ -43,6 +43,7 @@ in
       "color"
       "pick"
       "-a"
+      "-l"
     ];
     "super+Shift+S".action.spawn = [
       "dms"

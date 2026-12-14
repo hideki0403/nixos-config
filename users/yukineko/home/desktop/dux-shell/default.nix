@@ -4,5 +4,6 @@
     inputs.dms.homeModules.niri
     ./settings.nix
     ./keybinds.nix
+    ./symlink.nix
   ];
 }
