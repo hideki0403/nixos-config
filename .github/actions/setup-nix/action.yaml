@@ -34,12 +34,17 @@ runs:
           echo "extra-trusted-public-keys = $(read_list trustedPublicKeys)"
         } | sudo tee -a /etc/nix/nix.conf > /dev/null
 
+    - name: Get Nix version
+      id: nix-version
+      shell: bash
+      run: echo "version=$(nix --version | tr -cs '[:alnum:].\n' '-')" >> "$GITHUB_OUTPUT"
+
     - name: Restore Nix store cache
       if: inputs.cache == 'restore'
       uses: nix-community/cache-nix-action/restore@v7
       with:
-        primary-key: nix-cli-${{ runner.os }}-${{ hashFiles('cli.sh') }}
-        restore-prefixes-first-match: nix-cli-${{ runner.os }}-
+        primary-key: nix-cli-${{ runner.os }}-${{ steps.nix-version.outputs.version }}-${{ hashFiles('cli.sh') }}
+        restore-prefixes-first-match: nix-cli-${{ runner.os }}-${{ steps.nix-version.outputs.version }}-
         paths: |
           ~/.cache/nix
 
@@ -47,8 +52,8 @@ runs:
       if: inputs.cache == 'save'
       uses: nix-community/cache-nix-action@v7
       with:
-        primary-key: nix-cli-${{ runner.os }}-${{ hashFiles('cli.sh') }}
-        restore-prefixes-first-match: nix-cli-${{ runner.os }}-
+        primary-key: nix-cli-${{ runner.os }}-${{ steps.nix-version.outputs.version }}-${{ hashFiles('cli.sh') }}
+        restore-prefixes-first-match: nix-cli-${{ runner.os }}-${{ steps.nix-version.outputs.version }}-
         paths: |
           ~/.cache/nix
         purge: ${{ inputs.purge }}
