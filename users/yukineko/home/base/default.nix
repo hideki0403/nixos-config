@@ -10,6 +10,7 @@ in
     ./git
     ./neovim
     ./ssh
+    ./tmux
   ]
   ++ privateModule "users/${userConfig.username}/home/base";
 }
