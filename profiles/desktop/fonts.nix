@@ -37,7 +37,6 @@ in
           "Noto Color Emoji"
         ];
         sansSerif = [
-          "Zen Maru Gothic"
           "Noto Sans CJK JP"
           "Noto Color Emoji"
         ];
