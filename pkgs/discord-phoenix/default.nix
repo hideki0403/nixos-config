@@ -10,14 +10,15 @@
 
 let
   pname = "discord-phoenix";
-  version = "2.0.101321";
+  version = "2.0.101989";
+  hash = "sha256:8db3777b002af772e2d6240ce61cb8360a52ab2f3bd8ba2e8caeed51e3862a6e"; # hash of stable:x86_64-linux
 
   payload =
     runCommand "${pname}-payload-${version}"
       {
         src = fetchurl {
           url = "https://stable.dl2.discordapp.net/distro/phoenix/stable/linux/x64/${version}/full.distro";
-          hash = "sha256:50cbc79631bd1f426f01b775333c0c2d579aa4e565c227d8bbb5fe38c6128577";
+          inherit hash;
         };
         nativeBuildInputs = [ brotli ];
       }
