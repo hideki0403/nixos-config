@@ -7,13 +7,11 @@
     (callPackage ../../../../pkgs/discord-phoenix { }) # FIXME: nixpkgに取り込まれたら消す
     claude-code
     gimp
+    spotifast
     # pgadmin4-desktopmode
 
     # Software (stable)
     # pkgs-stable.example
-
-    # Software (from flake)
-    inputs.spotifast.packages."${pkgs.stdenv.hostPlatform.system}".default
 
     # Tools
     wakeonlan
