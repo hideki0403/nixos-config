@@ -85,8 +85,9 @@ layer-rule {
     place-within-backdrop true
 }
 
-// Open DMS windows as floating by default
 window-rule {
-    match app-id=r#"org.quickshell$"#
-    open-floating true
+  match app-id="dev.duxlabs.shell"
+  open-floating true
+  default-column-width { fixed 1080; }
+  default-window-height { fixed 920; }
 }
