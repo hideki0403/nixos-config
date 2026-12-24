@@ -318,10 +318,12 @@
       "smartAutoHide": false,
       "useOverlayLayer": false,
       "editOnRightClick": false,
+      "showEditWidgetsInContextMenu": true,
       "showOnFullscreen": false,
       "openOnOverview": false,
       "groupByApp": true,
       "separatePinnedAndRunningApps": false,
+      "showRunningApps": true,
       "restoreSpecialWorkspaceOnClick": false,
       "isolateDisplays": false,
       "indicatorStyle": "line",
@@ -410,11 +412,11 @@
         {
           "id": "focusedWindow",
           "focusedWindowShowIcon": false,
-          "focusedWindowCompactMode": false,
           "focusedWindowSize": 1,
           "overflowPriority": 0,
           "enabled": true,
-          "overflowMode": "bar"
+          "overflowMode": "bar",
+          "focusedWindowShowAppName": true
         }
       ],
       "centerWidgets": [],
@@ -429,13 +431,31 @@
           "id": "spacer",
           "size": 5
         },
-        "cpuUsage",
         {
-          "id": "memUsage",
           "enabled": true,
-          "minimumWidth": true,
-          "showSwap": false,
-          "showInGb": false
+          "id": "sysmon",
+          "popout": "processes",
+          "metrics": [
+            {
+              "device": "cpu",
+              "vals": [
+                "usage"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sysmon",
+          "enabled": true,
+          "popout": "processes",
+          "metrics": [
+            {
+              "device": "memory",
+              "vals": [
+                "used"
+              ]
+            }
+          ]
         },
         {
           "id": "spacer",
@@ -482,7 +502,7 @@
       "maximizeWidgetIcons": false,
       "maximizeWidgetText": false,
       "widgetPadding": 8,
-      "batteryColorMode": "theme",
+      "batteryColorMode": "lowcharging",
       "gothCornersEnabled": false,
       "gothCornerRadiusOverride": false,
       "gothCornerRadiusValue": 12,
@@ -631,8 +651,32 @@
           "id": "spacer",
           "size": 20
         },
-        "cpuUsage",
-        "memUsage",
+        {
+          "enabled": true,
+          "id": "sysmon",
+          "popout": "processes",
+          "metrics": [
+            {
+              "device": "cpu",
+              "vals": [
+                "usage"
+              ]
+            }
+          ]
+        },
+        {
+          "enabled": true,
+          "id": "sysmon",
+          "popout": "processes",
+          "metrics": [
+            {
+              "device": "memory",
+              "vals": [
+                "used"
+              ]
+            }
+          ]
+        },
         {
           "id": "spacer",
           "size": 20
@@ -674,7 +718,7 @@
       "maximizeWidgetIcons": false,
       "maximizeWidgetText": false,
       "widgetPadding": 0,
-      "batteryColorMode": "theme",
+      "batteryColorMode": "lowcharging",
       "gothCornersEnabled": false,
       "gothCornerRadiusOverride": false,
       "gothCornerRadiusValue": 12,
@@ -871,7 +915,7 @@
     }
   ],
   "lockScreenShowPowerActions": false,
-  "configVersion": 42,
+  "configVersion": 52,
   "matugenSpec": "2025",
   "matugenSourceMode": "dominant",
   "matugenContrast": 0,
@@ -965,17 +1009,11 @@
       "compositor": false,
       "badge": false
     },
-    "disk": {
-      "io": true
-    },
     "notifications": {
       "panelRows": 6
     },
     "overview": {
       "panelColumns": 7
-    },
-    "memory": {
-      "swap": true
     }
   },
   "notificationPopupPosition": 0,
@@ -998,11 +1036,28 @@
       "row": 2
     },
     {
-      "id": "cpu",
+      "id": "sysmon",
       "w": 2,
       "h": 1,
       "col": 0,
-      "row": 0
+      "row": 0,
+      "instanceId": "cpu-2",
+      "config": {
+        "layout": "tiles",
+        "style": "icon",
+        "graphInterval": 300,
+        "metrics": [
+          {
+            "device": "cpu",
+            "vals": [
+              "usage",
+              "temp"
+            ],
+            "graph": true,
+            "on": true
+          }
+        ]
+      }
     },
     {
       "id": "user",
@@ -1012,25 +1067,77 @@
       "row": 4
     },
     {
-      "id": "memory",
+      "id": "sysmon",
       "w": 2,
       "h": 1,
       "col": 2,
-      "row": 0
+      "row": 0,
+      "instanceId": "memory-4",
+      "config": {
+        "layout": "tiles",
+        "style": "icon",
+        "graphInterval": 300,
+        "metrics": [
+          {
+            "device": "memory",
+            "vals": [
+              "used",
+              "swap"
+            ],
+            "graph": true,
+            "on": true
+          }
+        ]
+      }
     },
     {
-      "id": "disk",
+      "id": "sysmon",
       "w": 1,
       "h": 1,
       "col": 6,
-      "row": 0
+      "row": 0,
+      "instanceId": "disk-5",
+      "config": {
+        "layout": "tiles",
+        "style": "icon",
+        "graphInterval": 300,
+        "metrics": [
+          {
+            "device": "disk",
+            "vals": [
+              "space",
+              "read"
+            ],
+            "mount": "/",
+            "graph": true,
+            "on": true
+          }
+        ]
+      }
     },
     {
-      "id": "network",
+      "id": "sysmon",
       "w": 2,
       "h": 1,
       "col": 4,
-      "row": 0
+      "row": 0,
+      "instanceId": "network-6",
+      "config": {
+        "layout": "tiles",
+        "style": "icon",
+        "graphInterval": 300,
+        "metrics": [
+          {
+            "device": "net",
+            "vals": [
+              "down",
+              "up"
+            ],
+            "graph": true,
+            "on": true
+          }
+        ]
+      }
     },
     {
       "id": "weather",
@@ -1081,5 +1188,7 @@
   "interfaceStyle": "expressive",
   "appDrawerSectionViewModes": {
     "apps": "list"
-  }
+  },
+  "motionDuration": 0,
+  "controlCenterColumns": 8
 }
