@@ -8,6 +8,8 @@
     claude-code
     gimp
     spotifast
+    vectorcraft
+    photocraft
     # pgadmin4-desktopmode
 
     # Software (stable)
