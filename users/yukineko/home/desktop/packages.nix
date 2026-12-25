@@ -10,6 +10,7 @@
     spotifast
     vectorcraft
     photocraft
+    file-roller
     # pgadmin4-desktopmode
 
     # Software (stable)
