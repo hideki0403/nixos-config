@@ -63,6 +63,15 @@ let
       "inode/directory"
       "x-scheme-handler/file"
       "x-scheme-handler/sftp"
+      "application/zip"
+      "application/x-7z-compressed"
+      "application/vnd.rar"
+      "application/gzip"
+      "application/x-tar"
+      "application/x-compressed-tar"
+      "application/x-bzip2-compressed-tar"
+      "application/x-xz-compressed-tar"
+      "application/x-zstd-compressed-tar"
     ];
 in
 {
