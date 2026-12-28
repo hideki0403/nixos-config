@@ -50,7 +50,7 @@ jobs:
             echo "$files" | grep -qE "$1"
           }
 
-          matches '^flake\.(nix|lock)$|^\.github/scripts/$' && nix=true || nix=false
+          matches '^flake\.(nix|lock)$|^pkgs/|^\.github/scripts/$' && nix=true || nix=false
           matches '^cli/|^cli\.sh$|^deno\.(json|lock)$' && deno=true || deno=false
           matches '^\.github/workflows/|^\.github/actions/' && workflows=true || workflows=false
 
