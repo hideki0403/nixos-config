@@ -27,8 +27,26 @@
       datasourceTemplate: 'git-refs',
       versioningTemplate: 'regex:^nixos-(?<major>\\d+)\\.(?<minor>\\d+)$',
       autoReplaceStringTemplate: '#!nix-shell -I nixpkgs=https://github.com/NixOS/nixpkgs/archive/{{{newDigest}}}.tar.gz\n#@nixpkgs: {{{newValue}}}'
+    },
+    // Auto update `pkgs/discord-phoenix`
+    {
+      customType: 'regex',
+      managerFilePatterns: ['/^pkgs/discord-phoenix/default\\.nix$/'],
+      matchStrings: [
+        'version = "(?<currentValue>[\\d.]+)";\\s+hash = "sha256:(?<currentDigest>[0-9a-f]{64})"'
+      ],
+      depNameTemplate: 'discord-phoenix',
+      datasourceTemplate: 'custom.discord-phoenix',
     }
   ],
+  customDatasources: {
+    'discord-phoenix': {
+      defaultRegistryUrlTemplate: 'https://updates.discord.com/distributions/phoenix/manifests/latest?channel=stable&platform=linux&arch=x64',
+      transformTemplates: [
+        '{"releases": [{"version": $join(full.host_version.$string(), "."), "digest": full.package_sha256}]}'
+      ],
+    },
+  },
   packageRules: [
     {
       groupName: 'all-dependencies',
@@ -64,6 +82,13 @@
       groupSlug: 'github-actions',
       matchManagers: ['github-actions'],
       addLabels: ['renovate:monthly'],
+    },
+    {
+      groupName: 'discord-phoenix',
+      groupSlug: 'discord-phoenix',
+      matchDepNames: ['discord-phoenix'],
+      minimumReleaseAge: null,
+      addLabels: ['renovate:weekly'],
     },
     {
       matchUpdateTypes: ['lockFileMaintenance'],
