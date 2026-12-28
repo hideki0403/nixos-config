@@ -2,8 +2,14 @@
 {
   programs.niri.enable = true;
   programs.firefox.enable = true;
-  programs.steam.enable = true;
   programs.xwayland.enable = true;
+  programs.steam = {
+    enable = true;
+    extraCompatPackages = with pkgs; [
+      dwproton-bin
+    ]
+    ;
+  };
 
   environment.systemPackages = with pkgs; [
     # Software
