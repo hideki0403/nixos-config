@@ -49,6 +49,31 @@ in
         <?xml version="1.0"?>
         <!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">
         <fontconfig>
+          <alias>
+            <family>sans-serif</family>
+            <prefer>
+              <family>Noto Sans CJK JP</family>
+            </prefer>
+          </alias>
+
+          <match target="pattern">
+            <test name="family" qual="any">
+              <string>Arial</string>
+            </test>
+            <edit name="family" mode="prepend" binding="strong">
+              <string>Noto Sans CJK JP</string>
+            </edit>
+          </match>
+
+          <match target="pattern">
+            <test name="family" qual="any">
+              <string>Helvetica</string>
+            </test>
+            <edit name="family" mode="prepend" binding="strong">
+              <string>Noto Sans CJK JP</string>
+            </edit>
+          </match>
+
           <match target="pattern">
             <edit name="family" mode="append" binding="strong">
               <string>Noto Sans CJK JP</string>
