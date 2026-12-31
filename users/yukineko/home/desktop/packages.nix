@@ -20,4 +20,16 @@
     wakeonlan
     lazygit
   ];
+
+  programs.mangohud = {
+    enable = true;
+    settings = {
+      fps = true;
+      frametime = true;
+      cpu_stats = true;
+      cpu_temp = true;
+      gpu_stats = true;
+      gpu_temp = true;
+    };
+  };
 }
