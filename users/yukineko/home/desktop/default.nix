@@ -6,6 +6,7 @@ in
   imports = [
     ../base
     ./packages.nix
+    ./fonts.nix
     ./mime-apps.nix
     ./niri
     # ./noctalia
