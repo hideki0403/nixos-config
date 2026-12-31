@@ -5,6 +5,7 @@
     zed-editor-fhs
     google-chrome
     (callPackage ../../../../pkgs/discord-phoenix { }) # FIXME: nixpkgに取り込まれたら消す
+    (callPackage ../../../../pkgs/nimbra { })
     claude-code
     gimp
     spotifast

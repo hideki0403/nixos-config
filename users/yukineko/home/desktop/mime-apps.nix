@@ -26,9 +26,8 @@ let
       "application/x-gzpdf"
     ]
     # Mail
-    // assoc "thunderbird.desktop" [
+    // assoc "com.riangle.nimbra.desktop" [
       "x-scheme-handler/mailto"
-      "x-scheme-handler/mid"
       "message/rfc822"
     ]
     # Text
