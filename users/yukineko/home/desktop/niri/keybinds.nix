@@ -21,6 +21,7 @@ in
     # "super+F".action = expand-column-to-available-width;
     # "super+Shift+F".action = maximize-window-to-edges;
     "super+Ctrl+F".action = fullscreen-window;
+    "super+Ctrl+Shift+F".action = toggle-windowed-fullscreen;
 
     "super+t".action = toggle-window-floating;
 
