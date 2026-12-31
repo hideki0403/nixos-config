@@ -19,7 +19,7 @@
     wget
     fastfetch
     jq
-    btop
+    (btop.override { cudaSupport = true; })
 
     # Tools
     nil
