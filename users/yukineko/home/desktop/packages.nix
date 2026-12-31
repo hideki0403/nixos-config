@@ -25,6 +25,7 @@
   programs.mangohud = {
     enable = true;
     settings = {
+      no_display = true;
       fps = true;
       frametime = true;
       cpu_stats = true;
