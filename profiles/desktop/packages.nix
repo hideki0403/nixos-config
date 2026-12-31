@@ -26,5 +26,6 @@
 
     # Tools
     yt-dlp
+    wl-clipboard
   ];
 }
