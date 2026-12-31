@@ -52,6 +52,18 @@ window-rule {
     draw-border-with-background false
 }
 
+window-rule {
+    match app-id="^$" title="^ピクチャー イン ピクチャー$"
+    match app-id="^$" title="^Picture[ -]in[ -]picture$"
+    open-floating true
+}
+
+window-rule {
+    match app-id="steam" title=r#"^notificationtoasts_\d+_desktop$"#
+    default-floating-position x=0 y=0 relative-to="bottom-right"
+    open-focused false
+}
+
 // --- Noctalia ---
 layer-rule {
   match namespace="^noctalia-(bar-[^\"]+|notification|panel|attached-panel|osd)$"
