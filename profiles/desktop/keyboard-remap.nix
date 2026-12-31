@@ -7,6 +7,7 @@
         settings = {
           main = {
             capslock = "katakanahiragana";
+            rightshift = "rightshift";
           };
           control = {
             capslock = "capslock";
