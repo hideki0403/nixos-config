@@ -5,8 +5,9 @@
   programs.xwayland.enable = true;
   programs.steam = {
     enable = true;
+    package = pkgs.steamWithMillennium;
     extraCompatPackages = with pkgs; [
-      dwproton-bin
+      # dwproton-bin
       proton-ge-bin
     ]
     ;
