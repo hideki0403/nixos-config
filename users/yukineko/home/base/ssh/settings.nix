@@ -76,7 +76,6 @@ in
           SetEnv = {
             LANG = "C.UTF-8";
             LC_CTYPE = "C.UTF-8";
-            TERM = "xterm-256color";
           };
         };
       }
