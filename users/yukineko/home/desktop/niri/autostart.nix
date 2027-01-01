@@ -1,7 +1,7 @@
 { ... }: {
   programs.niri.settings.spawn-at-startup = [
     { command = [ "xwayland-satellite" ]; }
-    { command = [ "discord-phoenix" "--start-minimized" ]; }
-    { command = [ "nimbra" "--background" ]; }
+    { command = [ "systemd-run" "--user" "discord-phoenix" "--start-minimized" ]; }
+    { command = [ "systemd-run" "--user" "nimbra" "--background" ]; }
   ];
 }
