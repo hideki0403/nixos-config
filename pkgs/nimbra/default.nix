@@ -12,8 +12,8 @@
 
 let
   pname = "nimbra";
-  version = "0.1.93";
-  hash = "sha256:2adb4c858df7f2053cef277b95ee7aef1adcf0a52c0913a693ce037174b1fe43";
+  version = "0.1.94";
+  hash = "sha256:0ee46c2658a48a11b9b4b8b6642ed790b4da8e1961f6a6155ffa267c8bd5c3dd";
 
   src = fetchurl {
     url = "https://github.com/nimbra-mail/desktop/releases/download/v${version}/nimbra-${version}-linux-x86_64.AppImage";
