@@ -1,0 +1,51 @@
+name: Lint
+
+on:
+  push:
+    branches: ['**']
+    paths:
+      - '**.nix'
+      - '**.ts'
+      - deno.json
+      - statix.toml
+      - .github/workflows/lint.yaml
+  workflow_dispatch:
+
+concurrency:
+  group: lint-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  nix:
+    name: Nix
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Nix
+        uses: $/.github/actions/setup-nix
+        with:
+          cache: none
+
+      - name: Check formatting and lint
+        run: nix fmt -- --ci
+
+  deno:
+    name: Deno
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Deno
+        uses: $/.github/actions/setup-deno
+
+      - name: Check formatting
+        run: deno task fmt
+
+      - name: Run lint
+        run: deno task lint
