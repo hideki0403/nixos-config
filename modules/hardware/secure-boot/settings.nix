@@ -1,6 +1,6 @@
 { lib, ... }: {
   nixpkgs.overlays = [
-    (final: prev: {
+    (_: prev: {
       limine-install-ng = prev.limine-install-ng.overrideAttrs {
         postPatch = ''
           substituteInPlace src/install/conf.rs --replace-fail "/+{distro} generations" "/generations"

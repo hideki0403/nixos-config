@@ -128,7 +128,7 @@ in
       if acc.type == "sops" && acc.sopsSecret != null then
         { hashedPasswordFile = config.sops.secrets.${acc.sopsSecret}.path; }
       else if acc.type == "file" then
-        { hashedPasswordFile = acc.hashedPasswordFile; }
+        { inherit (acc) hashedPasswordFile; }
       else
         { }
     ) cfg;

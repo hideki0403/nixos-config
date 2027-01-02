@@ -18,7 +18,7 @@
   hardware.enableAllFirmware = true;
   # TODO: MT7925のファームウェアが修正され次第nixpkgs-firmwareと合わせて削除する (NixOS/nixpkgs#610034)
   nixpkgs.overlays = [
-    (final: prev: {
+    (_: prev: {
       inherit (inputs.nixpkgs-firmware.legacyPackages.${prev.stdenv.hostPlatform.system}) linux-firmware;
     })
   ];
@@ -38,6 +38,9 @@
   };
 
   # User
-  users.users.yukineko.extraGroups = [ "networkmanager" "dialout" ];
+  users.users.yukineko.extraGroups = [
+    "networkmanager"
+    "dialout"
+  ];
   home-manager.users.yukineko = import ../../users/yukineko/home/laptop;
 }

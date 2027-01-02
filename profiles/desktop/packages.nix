@@ -9,8 +9,7 @@
     extraCompatPackages = with pkgs; [
       # dwproton-bin
       proton-ge-bin
-    ]
-    ;
+    ];
   };
 
   environment.systemPackages = with pkgs; [

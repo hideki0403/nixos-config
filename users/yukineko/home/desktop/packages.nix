@@ -1,4 +1,10 @@
-{ pkgs, pkgs-stable, inputs, ... }: {
+{
+  pkgs,
+  pkgs-stable,
+  inputs,
+  ...
+}:
+{
   home.packages = with pkgs; [
     # Software
     vscode.fhs

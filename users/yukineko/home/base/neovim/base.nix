@@ -1,4 +1,9 @@
-{ lib, pkgs, pkgs-stable, ... }:
+{
+  lib,
+  pkgs,
+  pkgs-stable,
+  ...
+}:
 let
   vimPlugins = import ./plugins.nix { inherit pkgs; };
 in
@@ -12,7 +17,7 @@ in
       bash-language-server
       vim-language-server
     ];
-    plugins = vimPlugins.plugins;
+    inherit (vimPlugins) plugins;
     initLua =
       let
         mkEntryFromDrv =

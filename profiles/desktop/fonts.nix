@@ -1,13 +1,13 @@
 { pkgs, ... }:
 let
   genjyuu-gothic = pkgs.callPackage ../../pkgs/genjyuu-gothic { };
-  google-fonts = (pkgs.google-fonts.override {
+  google-fonts = pkgs.google-fonts.override {
     fonts = [
       "Zen Maru Gothic"
       "Zen Kaku Gothic New"
       "Kiwi Maru"
     ];
-  });
+  };
 in
 {
   fonts = {
