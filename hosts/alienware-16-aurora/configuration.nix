@@ -1,4 +1,4 @@
-{ ... }:
+{ inputs, ... }:
 {
   imports = [
     ./hardware-configuration.nix
@@ -16,6 +16,12 @@
   networking.hostName = "alienware-16-aurora";
   system.stateVersion = "25.11";
   hardware.enableAllFirmware = true;
+  # TODO: MT7925のファームウェアが修正され次第nixpkgs-firmwareと合わせて削除する (NixOS/nixpkgs#610034)
+  nixpkgs.overlays = [
+    (final: prev: {
+      inherit (inputs.nixpkgs-firmware.legacyPackages.${prev.stdenv.hostPlatform.system}) linux-firmware;
+    })
+  ];
 
   # GPU
   hardware.nvidia = {
