@@ -173,17 +173,17 @@
     },
     "nixpkgs-firmware": {
       "locked": {
-        "lastModified": 1797460341,
-        "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
+        "lastModified": 1798893683,
+        "narHash": "sha256-WtHNu9Xjr9w9F3pBpMHffncmutLTf5scvunCe2x/498=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+        "rev": "42e80bdb073e6a841e528a0dac6fc8817b4ed35f",
         "type": "github"
       },
       "original": {
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+        "rev": "42e80bdb073e6a841e528a0dac6fc8817b4ed35f",
         "type": "github"
       }
     },
