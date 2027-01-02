@@ -4,6 +4,9 @@
 // see the documentation: https://zed.dev/docs/configuring-zed#settings-files
 {
   "languages": {
+    "Nix": {
+      "language_servers": ["nixd", "!nil", "..."]
+    },
     "TypeScript": {
       "language_servers": [
         "deno",
