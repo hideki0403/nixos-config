@@ -6,7 +6,10 @@ in
 {
   boot.loader.limine = {
     inherit resolution;
-    style.interface = { inherit resolution; };
+    style = {
+      interface = { inherit resolution; };
+      graphicalTerminal.font.scale = "1x1";
+    };
 
     extraEntries = ''
       /Windows
