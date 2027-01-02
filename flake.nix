@@ -4,7 +4,7 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     nixpkgs-stable.url = "github:NixOS/nixpkgs/nixos-26.05";
-    nixpkgs-firmware.url = "github:NixOS/nixpkgs/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6"; # TODO: MT7925のファームウェアが修正され次第削除する (NixOS/nixpkgs#610034)
+    nixpkgs-firmware.url = "github:NixOS/nixpkgs/32edf2ca9d063ccec48a962100f151e91a5e9e81"; # TODO: MT7925のファームウェアが修正され次第削除する (NixOS/nixpkgs#610034)
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
