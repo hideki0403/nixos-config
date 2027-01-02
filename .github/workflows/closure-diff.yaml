@@ -78,5 +78,5 @@ jobs:
           if [ -f comment.md ]; then
             gh pr comment "$HEAD_BRANCH" --edit-last --create-if-none --body-file comment.md
           else
-            echo "no package updates to report"
+            echo "no previous snapshots to compare with"
           fi

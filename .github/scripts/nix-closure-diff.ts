@@ -65,17 +65,17 @@ for (const file of files) {
 }
 
 function render(rows: string[][], notice: string[] = []) {
+	const packages = ['This PR contains the following package updates:', '', table(['Package', 'Update', 'Change'], rows, [0, 1, 2])]
+
 	return [
-		'This PR contains the following package updates:',
-		'',
-		table(['Package', 'Update', 'Change'], rows, [0, 1, 2]),
+		...(rows.length > 0 ? packages : ['This PR contains no package updates.']),
 		'',
 		...notice,
 		table(['Profile', 'Closure size', 'Size'], totals, [0, 1]),
 	].join('\n')
 }
 
-if (updates.size > 0) {
+if (totals.length > 0) {
 	const rows = [...updates.values()].toSorted(([a = ''], [b = '']) => a.localeCompare(b))
 	const full = render(rows)
 	let shown = rows.length
