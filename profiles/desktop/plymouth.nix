@@ -1,15 +1,8 @@
-{ pkgs, inputs, ... }: {
-  nixpkgs.overlays = [
-    inputs.mac-style-plymouth.overlays.default
-  ];
-
+{ ... }: {
   boot = {
     plymouth = {
       enable = true;
-      theme = "mac-style";
-      themePackages = with pkgs; [
-        mac-style-plymouth
-      ];
+      theme = "bgrt";
     };
 
     # Enable "Silent boot"
