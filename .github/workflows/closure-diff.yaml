@@ -1,0 +1,82 @@
+name: Closure Diff
+
+on:
+  workflow_run:
+    workflows: [Merge Guard]
+    types: [completed]
+    branches: [renovate/lock-file-maintenance-nixos]
+
+concurrency:
+  group: closure-diff
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  comment:
+    name: Comment package updates
+    runs-on: ubuntu-latest
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Nix
+        uses: $/.github/actions/setup-nix
+        with:
+          cache: none
+
+      - name: Setup Deno
+        uses: $/.github/actions/setup-deno
+
+      - name: Find previous run
+        id: previous
+        run: |
+          set -euo pipefail
+
+          sha="$(gh pr list --state merged --head "$HEAD_BRANCH" --limit 1 --json headRefOid --jq '.[].headRefOid')"
+          run="$(gh run list --commit "$sha" --workflow merge-guard.yaml --status success --limit 1 --json databaseId --jq '.[].databaseId')"
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+
+      - name: Download current closures
+        uses: actions/download-artifact@v8
+        with:
+          path: closures/current
+          pattern: nix-closure-*
+          merge-multiple: true
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+
+      - name: Download previous closures
+        uses: actions/download-artifact@v8
+        with:
+          path: closures/previous
+          pattern: nix-closure-*
+          merge-multiple: true
+          run-id: ${{ steps.previous.outputs.run }}
+          github-token: ${{ github.token }}
+
+      - name: Comment package updates
+        run: |
+          set -euo pipefail
+
+          nix shell --inputs-from . nixpkgs#dix --command \
+            deno run --allow-env --allow-read --allow-run --allow-write \
+              .github/scripts/nix-closure-diff.ts closures/previous closures/current comment.md
+
+          if [ -f comment.md ]; then
+            gh pr comment "$HEAD_BRANCH" --edit-last --create-if-none --body-file comment.md
+          else
+            echo "no package updates to report"
+          fi

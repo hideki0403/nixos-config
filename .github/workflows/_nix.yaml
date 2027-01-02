@@ -118,6 +118,20 @@ jobs:
             | deno run --allow-env --allow-read --allow-run --allow-write \
               .github/scripts/nix-build-report.ts result "${{ matrix.profile }}" "${{ matrix.profile }}.json"
 
+      - name: Snapshot closure
+        if: inputs.mode == 'build'
+        run: |
+          mkdir closure
+          nix run --inputs-from . nixpkgs#dix -- snapshot result > "closure/${{ matrix.profile }}.json"
+
+      - name: Upload closure snapshot
+        if: inputs.mode == 'build'
+        uses: actions/upload-artifact@v7
+        with:
+          name: nix-closure-${{ matrix.profile }}
+          path: closure/${{ matrix.profile }}.json
+          retention-days: 90
+
       - name: Upload build report
         if: always() && inputs.mode == 'build'
         uses: actions/upload-artifact@v7
