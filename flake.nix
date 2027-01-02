@@ -89,7 +89,7 @@
 
       hostsDir = ./hosts;
       hostEntries = builtins.readDir hostsDir;
-      hostDirs = nixpkgs.lib.filterAttrs (name: type: type == "directory") hostEntries;
+      hostDirs = nixpkgs.lib.filterAttrs (_: type: type == "directory") hostEntries;
       hostNames = builtins.attrNames hostDirs;
 
       testSupportedSystems = [
@@ -104,7 +104,7 @@
       ];
     in
     {
-      nixosConfigurations = nixpkgs.lib.genAttrs hostNames (hostname: mkHost hostname);
+      nixosConfigurations = nixpkgs.lib.genAttrs hostNames mkHost;
       checks = nixpkgs.lib.genAttrs testSupportedSystems (
         system:
         import ./tests/nix {
@@ -115,7 +115,32 @@
         }
       );
       formatter = nixpkgs.lib.genAttrs formatterSupportedSystems (
-        system: nixpkgs.legacyPackages.${system}.nixfmt-tree
+        system:
+        let
+          pkgs = nixpkgs.legacyPackages.${system};
+        in
+        pkgs.nixfmt-tree.override {
+          runtimeInputs = with pkgs; [
+            statix
+            deadnix
+          ];
+          settings.formatter = {
+            deadnix = {
+              command = "deadnix";
+              options = [
+                "--edit"
+                "--no-lambda-pattern-names"
+              ];
+              includes = [ "*.nix" ];
+              priority = -2;
+            };
+            statix = {
+              command = pkgs.writeShellScript "statix-fix" ''for f in "$@"; do statix fix "$f"; done'';
+              includes = [ "*.nix" ];
+              priority = -1;
+            };
+          };
+        }
       );
     };
 }
